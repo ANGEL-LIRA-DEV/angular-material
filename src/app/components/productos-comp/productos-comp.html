@@ -1,0 +1,126 @@
+<div class="layout">
+
+  <mat-card class="form-card">
+
+    <mat-card-title>
+      {{ editando ? 'Editar' : 'Nuevo' }} Producto
+    </mat-card-title>
+
+    <mat-card-content>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Nombre</mat-label>
+        <input matInput [(ngModel)]="productoForm.nombre">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Categoría</mat-label>
+        <mat-select [(ngModel)]="productoForm.categoria.idCategoria">
+          <mat-option *ngFor="let cat of categorias" [value]="cat.idCategoria">
+            {{ cat.nombre }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="row">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Precio</mat-label>
+          <input matInput type="number" [(ngModel)]="productoForm.precio">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Stock</mat-label>
+          <input matInput type="number" [(ngModel)]="productoForm.stock" [disabled]="editando">
+        </mat-form-field>
+
+      </div>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Imagen</mat-label>
+        <input matInput [(ngModel)]="productoForm.urlImagen">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput rows="3" [(ngModel)]="productoForm.descripcion"></textarea>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="full" (click)="onSubmit()">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button *ngIf="editando" mat-button class="full" (click)="limpiarForm()">
+        Cancelar
+      </button>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <mat-card class="table-card">
+
+    <table mat-table [dataSource]="productos">
+
+      <ng-container matColumnDef="imagen">
+        <th mat-header-cell *matHeaderCellDef>Imagen</th>
+        <td mat-cell *matCellDef="let p">
+          <img [src]="p.urlImagen || 'assets/default-mariscos.jpg'" width="50">
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="categoria">
+        <th mat-header-cell *matHeaderCellDef>Categoría</th>
+        <td mat-cell *matCellDef="let p">
+          {{ p.categoria?.nombre || 'N/A' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="precio">
+        <th mat-header-cell *matHeaderCellDef>Precio</th>
+        <td mat-cell *matCellDef="let p">${{ p.precio }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="stock">
+        <th mat-header-cell *matHeaderCellDef>Stock</th>
+        <td mat-cell *matCellDef="let p">
+
+          <span>
+            {{ p.stock }}
+          </span>
+
+          <button mat-icon-button (click)="cambiarStock(p.idProducto, p.stock)">
+            🔄
+          </button>
+
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let p">
+
+          <button mat-icon-button color="primary" (click)="seleccionarEditar(p)">
+            ✏️
+          </button>
+
+          <button mat-icon-button color="warn" (click)="eliminar(p.idProducto)">
+            🗑️
+          </button>
+
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['imagen','nombre','categoria','precio','stock','acciones']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['imagen','nombre','categoria','precio','stock','acciones']"></tr>
+
+    </table>
+
+  </mat-card>
+
+</div>

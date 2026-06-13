@@ -1,0 +1,143 @@
+<div class="contenedor">
+
+  <h2>Administración de Categorías 📁</h2>
+
+  <div class="layout">
+
+    <mat-card>
+
+      <mat-card-header>
+        <mat-card-title>
+          {{ editando ? 'Editar' : 'Nueva' }} Categoría
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <form (ngSubmit)="onSubmit()">
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre</mat-label>
+            <input
+              matInput
+              [(ngModel)]="categoriaForm.nombre"
+              name="nombre"
+              required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea
+              matInput
+              rows="4"
+              [(ngModel)]="categoriaForm.descripcion"
+              name="descripcion">
+            </textarea>
+          </mat-form-field>
+
+          <div class="botones">
+
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit">
+
+              <mat-icon>
+                {{ editando ? 'edit' : 'save' }}
+              </mat-icon>
+
+              {{ editando ? 'Actualizar' : 'Guardar' }}
+
+            </button>
+
+            <button
+              *ngIf="editando"
+              mat-raised-button
+              type="button"
+              (click)="limpiarForm()">
+
+              Cancelar
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </mat-card-content>
+
+    </mat-card>
+
+    <mat-card>
+
+      <mat-card-content>
+
+        <table
+          mat-table
+          [dataSource]="categorias"
+          class="mat-elevation-z2 tabla">
+
+          <ng-container matColumnDef="idCategoria">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let cat">
+              {{ cat.idCategoria }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="nombre">
+            <th mat-header-cell *matHeaderCellDef>Nombre</th>
+            <td mat-cell *matCellDef="let cat">
+              <strong>{{ cat.nombre }}</strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="descripcion">
+            <th mat-header-cell *matHeaderCellDef>Descripción</th>
+            <td mat-cell *matCellDef="let cat">
+              {{ cat.descripcion }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+
+            <td mat-cell *matCellDef="let cat">
+
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="seleccionarEditar(cat)">
+
+                <mat-icon>edit</mat-icon>
+
+              </button>
+
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="eliminar(cat.idCategoria)">
+
+                <mat-icon>delete</mat-icon>
+
+              </button>
+
+            </td>
+
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns;">
+          </tr>
+
+        </table>
+
+      </mat-card-content>
+
+    </mat-card>
+
+  </div>
+
+</div>

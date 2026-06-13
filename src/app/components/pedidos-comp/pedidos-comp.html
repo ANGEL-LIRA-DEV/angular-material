@@ -1,0 +1,161 @@
+<div class="contenedor">
+
+  <div class="cabecera">
+
+    <h2>
+      Monitor General de Comandas 🧾
+    </h2>
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>
+        Buscar por ID
+      </mat-label>
+
+      <input
+        matInput
+        type="number"
+        [(ngModel)]="busquedaId"
+        (input)="buscarPorId()">
+
+    </mat-form-field>
+
+  </div>
+
+  <div class="filtros">
+
+    <button
+      mat-raised-button
+      [disabled]="filtroEstadoSeleccionado === 'TODOS'"
+      (click)="cambiarFiltroEstado('TODOS')">
+
+      Todos
+
+    </button>
+
+    <button
+      mat-raised-button
+      [disabled]="filtroEstadoSeleccionado === '1'"
+      (click)="cambiarFiltroEstado('1')">
+
+      En Cocina
+
+    </button>
+
+    <button
+      mat-raised-button
+      [disabled]="filtroEstadoSeleccionado === '0'"
+      (click)="cambiarFiltroEstado('0')">
+
+      Cancelados
+
+    </button>
+
+  </div>
+
+  <mat-card *ngIf="pedidosFiltrados.length === 0">
+
+    <mat-card-content>
+
+      No se encontraron pedidos.
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <div class="grid-pedidos">
+
+    <mat-card
+      *ngFor="let p of pedidosFiltrados">
+
+      <mat-card-header>
+
+        <mat-card-title>
+          Comanda #{{ p.idPedido }}
+        </mat-card-title>
+
+        <mat-card-subtitle>
+
+          {{ p.fechaPedido | date:'medium' }}
+
+        </mat-card-subtitle>
+
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <div class="estado">
+
+          <mat-chip-set>
+
+            <mat-chip>
+
+              {{
+                p.estado === 1
+                  ? p.estadoPedido
+                  : 'INACTIVO / ' + p.estadoPedido
+              }}
+
+            </mat-chip>
+
+          </mat-chip-set>
+
+        </div>
+
+        <p>
+          <strong>Cliente ID:</strong>
+          {{ p.idCliente }}
+        </p>
+
+        <h4>
+          Detalle del consumo
+        </h4>
+
+        <ul>
+
+          <li *ngFor="let det of p.detalles">
+
+            {{ det.cantidad }}x -
+
+            {{
+              det.producto?.nombre ||
+              det.nombreProducto
+            }}
+
+            (${{ det.precioUnitario }})
+
+          </li>
+
+        </ul>
+
+      </mat-card-content>
+
+      <mat-card-actions>
+
+        <div class="acciones">
+
+          <strong class="total">
+
+            Total: ${{ p.total }}
+
+          </strong>
+
+          <button
+            *ngIf="p.estado === 1"
+            mat-raised-button
+            color="warn"
+            (click)="cancelarOrden(p.idPedido)">
+
+            Cancelar Orden
+
+          </button>
+
+        </div>
+
+      </mat-card-actions>
+
+    </mat-card>
+
+  </div>
+
+</div>

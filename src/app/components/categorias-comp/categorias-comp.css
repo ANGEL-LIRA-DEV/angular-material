@@ -1,0 +1,36 @@
+.contenedor {
+  padding: 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+}
+
+.tabla {
+  width: 100%;
+}
+
+h2 {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+}

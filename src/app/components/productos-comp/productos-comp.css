@@ -1,0 +1,23 @@
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.form-card {
+  height: fit-content;
+}
+
+.table-card {
+  overflow: auto;
+}
+
+.full {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}

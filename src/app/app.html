@@ -1,0 +1,83 @@
+<mat-toolbar color="primary">
+
+  <span
+    class="logo"
+    routerLink="/app/home">
+
+    Mariscos 🍤
+
+  </span>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="authService.isLoggedIn()">
+
+    <a
+      mat-button
+      routerLink="/app/dashboard"
+      routerLinkActive="active-link">
+
+      Dashboard
+
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      mat-button
+      routerLink="/app/pedidos"
+      routerLinkActive="active-link">
+
+      Pedidos
+
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      mat-button
+      routerLink="/app/productos"
+      routerLinkActive="active-link">
+
+      Productos
+
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      mat-button
+      routerLink="/app/categorias"
+      routerLinkActive="active-link">
+
+      Categorías
+
+    </a>
+
+    <a
+      *ngIf="authService.isAdmin()"
+      mat-button
+      routerLink="/app/clientes"
+      routerLinkActive="active-link">
+
+      Clientes
+
+    </a>
+
+    <span class="usuario">
+
+      Bienvenido,
+      <strong>{{ authService.getSession()?.nombre }}</strong>
+
+    </span>
+
+    <button
+      mat-raised-button
+      (click)="onLogout()">
+
+      Cerrar Sesión
+
+    </button>
+
+  </ng-container>
+
+</mat-toolbar>
+
+<router-outlet></router-outlet>

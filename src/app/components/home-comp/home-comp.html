@@ -1,0 +1,85 @@
+<div class="home-container">
+
+  <div class="home-grid">
+
+    <div class="hero-section">
+
+      <h1>
+        Los mejores mariscos de la costa directos a tu mesa
+      </h1>
+
+      <p>
+        Disfruta de nuestros ceviches, cócteles de camarón y platillos
+        calientes preparados al momento con la receta secreta de la casa.
+      </p>
+
+      <div class="chips-container">
+
+        <mat-chip-set>
+          <mat-chip>⭐ Alta Calidad</mat-chip>
+        </mat-chip-set>
+
+        <mat-chip-set>
+          <mat-chip>🦐 Frescura Garantizada</mat-chip>
+        </mat-chip-set>
+
+      </div>
+
+    </div>
+
+    <mat-card>
+
+      <mat-card-header>
+        <mat-card-title>
+          Ingresar a la Plataforma
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <mat-form-field appearance="outline" class="full-width">
+
+          <mat-label>
+            Correo electrónico
+          </mat-label>
+
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="correoLogin">
+
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="full-width"
+          (click)="onLogin()">
+
+          Entrar
+
+        </button>
+
+        <div class="registro">
+
+          <p>
+            ¿Eres nuevo comensal?
+          </p>
+
+          <a
+            routerLink="/app/registrar"
+            mat-stroked-button>
+
+            Crear una cuenta
+
+          </a>
+
+        </div>
+
+      </mat-card-content>
+
+    </mat-card>
+
+  </div>
+
+</div>

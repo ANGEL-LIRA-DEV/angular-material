@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  background: #f6f7fb;
+  min-height: 100vh;
+}
+
+/* Contenedor general */
+.container-fluid {
+  padding: 20px;
+}
+
+/* Material cards más “food app” */
+mat-card {
+  margin-bottom: 16px;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08) !important;
+  overflow: hidden;
+}
+
+/* Títulos */
+mat-card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+mat-card-subtitle {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Grid de productos */
+.row {
+  margin: 0;
+}
+
+/* Cards de productos */
+mat-card img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Ajuste de contenido */
+mat-card-content {
+  padding-top: 10px;
+}
+
+mat-card-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+mat-card-content p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Botones Material dentro de cards */
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 12px 12px;
+}
+
+/* Sidebar carrito si lo usas después */
+.carrito {
+  background: #ffffff;
+  border-left: 1px solid #eee;
+  padding: 15px;
+  min-height: 100vh;
+}
+
+/* Items del carrito */
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Total */
+.total {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-top: 15px;
+}
+
+/* Select Material */
+mat-form-field {
+  width: 100%;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  mat-card img {
+    height: 150px;
+  }
+
+  mat-card-title {
+    font-size: 1.1rem;
+  }
+}

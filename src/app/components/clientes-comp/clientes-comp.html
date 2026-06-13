@@ -1,0 +1,195 @@
+<div class="contenedor">
+
+  <div class="encabezado">
+
+    <h2>
+      Directorio de Clientes 👥
+    </h2>
+
+    <div class="busqueda">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>
+          Buscar por ID
+        </mat-label>
+
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="busquedaId">
+
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="buscarPorId()">
+
+        Buscar
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <mat-card *ngIf="clienteSeleccionado">
+
+    <mat-card-header>
+      <mat-card-title>
+
+        Modificar Comensal #{{ clienteSeleccionado.idCliente }}
+
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <div class="formulario">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Nombre</mat-label>
+
+          <input
+            matInput
+            [(ngModel)]="clienteSeleccionado.nombre">
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Apellido</mat-label>
+
+          <input
+            matInput
+            [(ngModel)]="clienteSeleccionado.apellido">
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Teléfono</mat-label>
+
+          <input
+            matInput
+            [(ngModel)]="clienteSeleccionado.telefono">
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="acciones-form">
+
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="guardarCambios()">
+
+          Guardar
+
+        </button>
+
+        <button
+          mat-raised-button
+          (click)="cancelarEdicion()">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <mat-card>
+
+    <mat-card-content>
+
+      <table
+        mat-table
+        [dataSource]="clientes"
+        class="tabla mat-elevation-z2">
+
+        <ng-container matColumnDef="idCliente">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let item">
+            #{{ item.idCliente }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.nombre }} {{ item.apellido }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="telefono">
+          <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.telefono }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="correo">
+          <th mat-header-cell *matHeaderCellDef>Correo</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.correo }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="fechaRegistro">
+          <th mat-header-cell *matHeaderCellDef>Fecha Registro</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.fechaRegistro | date:'shortDate' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+
+          <th mat-header-cell *matHeaderCellDef>
+            Acciones
+          </th>
+
+          <td mat-cell *matCellDef="let item">
+
+            <button
+              mat-icon-button
+              color="primary"
+              (click)="activarEdicion(item)">
+
+              <mat-icon>edit</mat-icon>
+
+            </button>
+
+            <button
+              mat-icon-button
+              color="warn"
+              (click)="eliminarCliente(item.idCliente)">
+
+              <mat-icon>delete</mat-icon>
+
+            </button>
+
+          </td>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns;">
+        </tr>
+
+      </table>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

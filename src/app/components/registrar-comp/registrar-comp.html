@@ -1,0 +1,54 @@
+<div class="page">
+
+  <mat-card class="card">
+
+    <div class="header">
+      <h2>Crear Cuenta 🌊</h2>
+      <p>Regístrate para empezar a ordenar</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()">
+
+      <div class="row">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre *</mat-label>
+          <input matInput [(ngModel)]="clienteForm.nombre" name="nombre" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apellido</mat-label>
+          <input matInput [(ngModel)]="clienteForm.apellido" name="apellido">
+        </mat-form-field>
+
+      </div>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Teléfono</mat-label>
+        <input matInput [(ngModel)]="clienteForm.telefono" name="telefono">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Correo *</mat-label>
+        <input matInput type="email" [(ngModel)]="clienteForm.correo" name="correo" required>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="full">
+        Registrarme
+      </button>
+
+      <div class="footer">
+
+        <span>¿Ya tienes cuenta?</span>
+
+        <a routerLink="/app/home">
+          Inicia sesión
+        </a>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+</div>
